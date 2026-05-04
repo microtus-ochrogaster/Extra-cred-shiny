@@ -1,0 +1,34 @@
+---
+title: "Austin Bats"
+format: html
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+library(rinat)
+
+bats <- get_inat_obs(
+  taxon_name = "Chiroptera",
+  geo = TRUE,
+  bounds = c(30.1, -97.9, 30.5, -97.7)  # Austin, TX coordinates
+)
+
+write.csv(bats, "austin_bats.csv")
+```
+
+You can add options to executable code like this 
+
+```{r}
+bats <- read.csv("austin_bats.csv")
+head(bats)
+str(bats)
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
