@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Austin Bats</title>
+<title>Shiny Austin BatMap</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Austin Bats</h1>
+<h1 class="title">Shiny Austin BatMap</h1>
 </div>
 
 
@@ -98,167 +98,215 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="quarto" class="level2">
-<h2 class="anchored" data-anchor-id="quarto">Quarto</h2>
-<p>Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
-</section>
-<section id="running-code" class="level2">
-<h2 class="anchored" data-anchor-id="running-code">Running Code</h2>
-<p>When you click the <strong>Render</strong> button a document will be generated that includes both content and the output of embedded code. You can embed code like this:</p>
+<section id="austin-bat-map-app" class="level2">
+<h2 class="anchored" data-anchor-id="austin-bat-map-app">Austin Bat Map App</h2>
+<p>This app uses crowdsourced data of bat sightings from <em>iNaturalist</em> for Austin, Texas for the years 2024-2026.</p>
+<p>Select a species from the list and filter by year (if desired). An interactive map shows where in Austin the bats were spotted, and below that is a bar chart of bat sightings and another graph looking at seasonal activity patterns.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rinat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'tidyverse' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'ggplot2' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'tibble' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'tidyr' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'readr' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'purrr' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'dplyr' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'stringr' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'forcats' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'lubridate' was built under R version 4.5.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'shiny' was built under R version 4.5.3</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rinat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: package 'rinat' was built under R version 4.5.3</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bats <span class="ot">&lt;-</span> <span class="fu">get_inat_obs</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">taxon_name =</span> <span class="st">"Chiroptera"</span>,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">geo =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bounds =</span> <span class="fu">c</span>(<span class="fl">30.1</span>, <span class="sc">-</span><span class="fl">97.9</span>, <span class="fl">30.5</span>, <span class="sc">-</span><span class="fl">97.7</span>)  <span class="co"># Austin, TX coordinates</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(bats, <span class="st">"austin_bats.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'leaflet' was built under R version 4.5.3</code></pre>
 </div>
-<p>You can add options to executable code like this</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bats <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"austin_bats.csv"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bats)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  X       scientific_name                  datetime description
-1 1            Chiroptera 2026-04-27 20:59:52 -0500            
-2 2 Tadarida brasiliensis 2025-09-15 19:41:08 -0500            
-3 3 Tadarida brasiliensis 2026-04-16 20:29:16 -0500            
-4 4 Tadarida brasiliensis 2026-04-13 20:01:05 -0500            
-5 5 Tadarida brasiliensis 2026-04-10 00:00:00 -0600            
-6 6 Tadarida brasiliensis 2026-04-03 19:54:53 -0500            
-                                 place_guess latitude longitude tag_list
-1        Whispering Creek Ct, Austin, TX, US 30.23603 -97.88299         
-2             S Congress Ave, Austin, TX, US 30.26199 -97.74555         
-3             S Congress Ave, Austin, TX, US 30.26197 -97.74512         
-4 Cesar Chavez/Brazos, Austin, TX 78701, USA 30.26090 -97.74490         
-5              Barton Hills, Austin, TX, USA 30.26303 -97.76977         
-6   Ann and Roy Butler Trail, Austin, TX, US 30.26035 -97.74517         
-              common_name                                                url
-1                    Bats https://www.inaturalist.org/observations/355857909
-2 Mexican Free-tailed Bat https://www.inaturalist.org/observations/352075754
-3 Mexican Free-tailed Bat https://www.inaturalist.org/observations/350414757
-4 Mexican Free-tailed Bat https://www.inaturalist.org/observations/349691827
-5 Mexican Free-tailed Bat https://www.inaturalist.org/observations/349413896
-6 Mexican Free-tailed Bat https://www.inaturalist.org/observations/348044235
-                                                                   image_url
-1                                                                           
-2 https://inaturalist-open-data.s3.amazonaws.com/photos/642572715/medium.jpg
-3 https://inaturalist-open-data.s3.amazonaws.com/photos/639356534/medium.jpg
-4 https://inaturalist-open-data.s3.amazonaws.com/photos/637944479/medium.jpg
-5                                                                           
-6                 https://static.inaturalist.org/photos/634696442/medium.jpg
-           user_login        id           species_guess iconic_taxon_name
-1 thomas_higginbotham 355857909                    Bats          Mammalia
-2         graemegilad 352075754 Mexican Free-tailed Bat          Mammalia
-3              mich90 350414757 Mexican Free-tailed Bat          Mammalia
-4            twsummer 349691827 Mexican Free-tailed Bat          Mammalia
-5              jj1010 349413896 Mexican Free-tailed Bat          Mammalia
-6               ebear 348044235 Mexican Free-tailed Bat          Mammalia
-  taxon_id num_identification_agreements num_identification_disagreements
-1    40268                             0                                0
-2    41301                             3                                0
-3    41301                             1                                0
-4    41301                             3                                0
-5    41301                             0                                0
-6    41301                             2                                0
-   observed_on_string observed_on        time_observed_at
-1 2026-04-27 20:59:52  2026-04-27 2026-04-28 01:59:52 UTC
-2 2025-09-15 19:41:08  2025-09-15 2025-09-16 00:41:08 UTC
-3 2026-04-16 20:29:16  2026-04-16 2026-04-17 01:29:16 UTC
-4 2026-04-13 20:01:05  2026-04-13 2026-04-14 01:01:05 UTC
-5          2026-04-10  2026-04-10                        
-6 2026-04-03 19:54:53  2026-04-03 2026-04-04 00:54:53 UTC
-                   time_zone positional_accuracy public_positional_accuracy
-1 Central Time (US &amp; Canada)                   7                          7
-2 Central Time (US &amp; Canada)                 296                        296
-3 Central Time (US &amp; Canada)                 181                        181
-4 Central Time (US &amp; Canada)                  NA                         NA
-5 Central Time (US &amp; Canada)                  77                         77
-6 Central Time (US &amp; Canada)                   7                          7
-  geoprivacy taxon_geoprivacy coordinates_obscured positioning_method
-1                                            false                   
-2                        open                false                   
-3                        open                false                   
-4                        open                false                gps
-5                        open                false                gps
-6                        open                false                   
-  positioning_device  user_id           user_name              created_at
-1                     8661390 Thomas Higginbotham 2026-04-28 02:00:48 UTC
-2                    10267651                     2026-04-22 20:12:20 UTC
-3                     7396190                     2026-04-17 01:30:46 UTC
-4                gps    39066         Theo Summer 2026-04-14 03:34:56 UTC
-5                gps  9969662                     2026-04-13 01:13:48 UTC
-6                     4534734          Ethan Kang 2026-04-07 12:14:44 UTC
-               updated_at quality_grade  license
-1 2026-04-28 02:01:14 UTC      needs_id         
-2 2026-04-23 16:13:03 UTC      research CC-BY-NC
-3 2026-04-18 02:38:18 UTC      research CC-BY-NC
-4 2026-04-17 04:57:18 UTC      research      CC0
-5 2026-04-13 01:13:48 UTC        casual CC-BY-NC
-6 2026-04-07 19:07:37 UTC      research         
-                                                     sound_url
-1 https://static.inaturalist.org/sounds/1907570.m4a?1777341647
-2                                                             
-3                                                             
-4 https://static.inaturalist.org/sounds/1858215.m4a?1776140771
-5                                                             
-6                                                             
-  oauth_application_id captive_cultivated
-1                  843              false
-2                  843              false
-3                  843              false
-4                    2              false
-5                    2              false
-6                  843              false</code></pre>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Download iNaturalist data for bats seen in Austin</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>bats <span class="ot">&lt;-</span> <span class="fu">get_inat_obs</span>(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">taxon_name =</span> <span class="st">"Chiroptera"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">geo =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bounds =</span> <span class="fu">c</span>(<span class="fl">30.1</span>, <span class="sc">-</span><span class="fl">97.9</span>, <span class="fl">30.5</span>, <span class="sc">-</span><span class="fl">97.7</span>)  <span class="co"># Austin, TX coordinates</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Save to csv</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(bats, <span class="st">"austin_bats.csv"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>bats <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"austin_bats.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">observed_on =</span> <span class="fu">as.Date</span>(observed_on),</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="fu">year</span>(observed_on),</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">month =</span> <span class="fu">month</span>(observed_on),</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">species =</span> common_name</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(latitude), <span class="sc">!</span><span class="fu">is.na</span>(longitude), <span class="sc">!</span><span class="fu">is.na</span>(year)) <span class="sc">|&gt;</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">!=</span> <span class="st">"Bats"</span>, year <span class="sc">&gt;=</span> <span class="dv">2024</span>) <span class="co"># Filtering out unspecified bat category </span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>ui <span class="ot">&lt;-</span> <span class="fu">fluidPage</span>(</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">titlePanel</span>(<span class="fu">h1</span>(<span class="st">"Austin Bat Sightings"</span>)),</span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sidebarLayout</span>(</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sidebarPanel</span>(<span class="at">width =</span> <span class="dv">4</span>,</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"species"</span>,</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> <span class="st">"Choose a species..."</span>,</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(<span class="fu">sort</span>(bats<span class="sc">$</span>species))),</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>        <span class="at">selected =</span> <span class="st">"All"</span></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"year"</span>,</span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> <span class="st">"Choose a year..."</span>,</span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a>        <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(<span class="fu">sort</span>(bats<span class="sc">$</span>year))),</span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">selected =</span> <span class="st">"All"</span></span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a>      <span class="fu">actionButton</span>(<span class="st">"reset"</span>, <span class="st">"Reset Filters"</span>)</span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mainPanel</span>(<span class="at">width =</span> <span class="dv">8</span>,</span>
+<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a>      <span class="fu">leafletOutput</span>(<span class="st">"map"</span>),</span>
+<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a>      <span class="fu">br</span>(),</span>
+<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h3</span>(<span class="st">"Species Abundance"</span>),</span>
+<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">plotOutput</span>(<span class="st">"species_plot"</span>),</span>
+<span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">br</span>(),</span>
+<span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h3</span>(<span class="st">"Seasonal Activity"</span>),</span>
+<span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a>      <span class="fu">plotOutput</span>(<span class="st">"temporal_plot"</span>),</span>
+<span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">br</span>(),</span>
+<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a>      <span class="fu">textOutput</span>(<span class="st">"summary_stats"</span>)</span>
+<span id="cb19-51"><a href="#cb19-51" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-52"><a href="#cb19-52" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-53"><a href="#cb19-53" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-54"><a href="#cb19-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-55"><a href="#cb19-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-56"><a href="#cb19-56" aria-hidden="true" tabindex="-1"></a><span class="co"># Server</span></span>
+<span id="cb19-57"><a href="#cb19-57" aria-hidden="true" tabindex="-1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output) {</span>
+<span id="cb19-58"><a href="#cb19-58" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-59"><a href="#cb19-59" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reactive filtered data</span></span>
+<span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a>  filtered_data <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> bats</span>
+<span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-63"><a href="#cb19-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (input<span class="sc">$</span>species <span class="sc">!=</span> <span class="st">"All"</span>) {</span>
+<span id="cb19-64"><a href="#cb19-64" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> <span class="fu">filter</span>(species <span class="sc">==</span> input<span class="sc">$</span>species)</span>
+<span id="cb19-65"><a href="#cb19-65" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-66"><a href="#cb19-66" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (input<span class="sc">$</span>year <span class="sc">!=</span> <span class="st">"All"</span>) {</span>
+<span id="cb19-68"><a href="#cb19-68" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="fu">as.numeric</span>(input<span class="sc">$</span>year))</span>
+<span id="cb19-69"><a href="#cb19-69" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-70"><a href="#cb19-70" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-71"><a href="#cb19-71" aria-hidden="true" tabindex="-1"></a>    data</span>
+<span id="cb19-72"><a href="#cb19-72" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-73"><a href="#cb19-73" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-74"><a href="#cb19-74" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reset button</span></span>
+<span id="cb19-75"><a href="#cb19-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">observeEvent</span>(input<span class="sc">$</span>reset, {</span>
+<span id="cb19-76"><a href="#cb19-76" aria-hidden="true" tabindex="-1"></a>    <span class="fu">updateSelectInput</span>(session, <span class="st">"species"</span>, <span class="at">selected =</span> <span class="st">"All"</span>)</span>
+<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a>    <span class="fu">updateSelectInput</span>(session, <span class="st">"year"</span>, <span class="at">selected =</span> <span class="st">"All"</span>)</span>
+<span id="cb19-78"><a href="#cb19-78" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-79"><a href="#cb19-79" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-80"><a href="#cb19-80" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Map output</span></span>
+<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>map <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb19-82"><a href="#cb19-82" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> <span class="fu">filtered_data</span>()</span>
+<span id="cb19-83"><a href="#cb19-83" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-84"><a href="#cb19-84" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Popup text with species info and iNaturalist link</span></span>
+<span id="cb19-85"><a href="#cb19-85" aria-hidden="true" tabindex="-1"></a>    popup_text <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb19-86"><a href="#cb19-86" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;b&gt;"</span>, data<span class="sc">$</span>species, <span class="st">"&lt;/b&gt;&lt;br&gt;"</span>,</span>
+<span id="cb19-87"><a href="#cb19-87" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;i&gt;"</span>, data<span class="sc">$</span>scientific_name, <span class="st">"&lt;/i&gt;&lt;br&gt;"</span>,</span>
+<span id="cb19-88"><a href="#cb19-88" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;a href='"</span>, data<span class="sc">$</span>url, <span class="st">"' target='_blank'&gt;View on iNaturalist&lt;/a&gt;"</span></span>
+<span id="cb19-89"><a href="#cb19-89" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-90"><a href="#cb19-90" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-91"><a href="#cb19-91" aria-hidden="true" tabindex="-1"></a>    <span class="fu">leaflet</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb19-92"><a href="#cb19-92" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb19-93"><a href="#cb19-93" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addCircleMarkers</span>(</span>
+<span id="cb19-94"><a href="#cb19-94" aria-hidden="true" tabindex="-1"></a>        <span class="sc">~</span>longitude, <span class="sc">~</span>latitude,</span>
+<span id="cb19-95"><a href="#cb19-95" aria-hidden="true" tabindex="-1"></a>        <span class="at">popup =</span> popup_text,</span>
+<span id="cb19-96"><a href="#cb19-96" aria-hidden="true" tabindex="-1"></a>        <span class="at">radius =</span> <span class="dv">5</span>,</span>
+<span id="cb19-97"><a href="#cb19-97" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"darkred"</span>,</span>
+<span id="cb19-98"><a href="#cb19-98" aria-hidden="true" tabindex="-1"></a>        <span class="at">fillOpacity =</span> <span class="fl">0.7</span></span>
+<span id="cb19-99"><a href="#cb19-99" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb19-100"><a href="#cb19-100" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-101"><a href="#cb19-101" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-102"><a href="#cb19-102" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Species distribution plot</span></span>
+<span id="cb19-103"><a href="#cb19-103" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>species_plot <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb19-104"><a href="#cb19-104" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> <span class="fu">filtered_data</span>()</span>
+<span id="cb19-105"><a href="#cb19-105" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-106"><a href="#cb19-106" aria-hidden="true" tabindex="-1"></a>    data <span class="sc">|&gt;</span></span>
+<span id="cb19-107"><a href="#cb19-107" aria-hidden="true" tabindex="-1"></a>      <span class="fu">count</span>(species) <span class="sc">|&gt;</span></span>
+<span id="cb19-108"><a href="#cb19-108" aria-hidden="true" tabindex="-1"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(species, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb19-109"><a href="#cb19-109" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"purple"</span>) <span class="sc">+</span></span>
+<span id="cb19-110"><a href="#cb19-110" aria-hidden="true" tabindex="-1"></a>      <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb19-111"><a href="#cb19-111" aria-hidden="true" tabindex="-1"></a>      <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bat Sightings by Species"</span>,</span>
+<span id="cb19-112"><a href="#cb19-112" aria-hidden="true" tabindex="-1"></a>           <span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb19-113"><a href="#cb19-113" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme_minimal</span>()</span>
+<span id="cb19-114"><a href="#cb19-114" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-115"><a href="#cb19-115" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-116"><a href="#cb19-116" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>temporal_plot <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb19-117"><a href="#cb19-117" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> <span class="fu">filtered_data</span>()</span>
+<span id="cb19-118"><a href="#cb19-118" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-119"><a href="#cb19-119" aria-hidden="true" tabindex="-1"></a>    data <span class="sc">|&gt;</span></span>
+<span id="cb19-120"><a href="#cb19-120" aria-hidden="true" tabindex="-1"></a>      <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
+<span id="cb19-121"><a href="#cb19-121" aria-hidden="true" tabindex="-1"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> month, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb19-122"><a href="#cb19-122" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-123"><a href="#cb19-123" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb19-124"><a href="#cb19-124" aria-hidden="true" tabindex="-1"></a>      <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, </span>
+<span id="cb19-125"><a href="#cb19-125" aria-hidden="true" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>, <span class="st">"Jun"</span>,</span>
+<span id="cb19-126"><a href="#cb19-126" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Jul"</span>, <span class="st">"Aug"</span>, <span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>, <span class="st">"Dec"</span>)) <span class="sc">+</span></span>
+<span id="cb19-127"><a href="#cb19-127" aria-hidden="true" tabindex="-1"></a>      <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Seasonal Activity Pattern"</span>,</span>
+<span id="cb19-128"><a href="#cb19-128" aria-hidden="true" tabindex="-1"></a>           <span class="at">x =</span> <span class="st">"Month"</span>, <span class="at">y =</span> <span class="st">"Sightings"</span>) <span class="sc">+</span></span>
+<span id="cb19-129"><a href="#cb19-129" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme_minimal</span>()</span>
+<span id="cb19-130"><a href="#cb19-130" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-131"><a href="#cb19-131" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb19-132"><a href="#cb19-132" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Summary stats</span></span>
+<span id="cb19-133"><a href="#cb19-133" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>summary_stats <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb19-134"><a href="#cb19-134" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> <span class="fu">filtered_data</span>()</span>
+<span id="cb19-135"><a href="#cb19-135" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-136"><a href="#cb19-136" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(</span>
+<span id="cb19-137"><a href="#cb19-137" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Total Sightings:"</span>, <span class="fu">nrow</span>(data), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb19-138"><a href="#cb19-138" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Unique Species:"</span>, <span class="fu">n_distinct</span>(data<span class="sc">$</span>species), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb19-139"><a href="#cb19-139" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Date Range:"</span>, <span class="fu">min</span>(data<span class="sc">$</span>observed_on), <span class="st">"to"</span>, <span class="fu">max</span>(data<span class="sc">$</span>observed_on)</span>
+<span id="cb19-140"><a href="#cb19-140" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-141"><a href="#cb19-141" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb19-142"><a href="#cb19-142" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-143"><a href="#cb19-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-144"><a href="#cb19-144" aria-hidden="true" tabindex="-1"></a><span class="co"># Running the app </span></span>
+<span id="cb19-145"><a href="#cb19-145" aria-hidden="true" tabindex="-1"></a><span class="fu">shinyApp</span>(<span class="at">ui =</span> ui, <span class="at">server =</span> server)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p></p><div style="width: 100% ; height: 400px ; text-align: center; box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-sizing: border-box;" class="muted well">Shiny applications not supported in static R Markdown documents</div><p></p>
 </div>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(bats)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   100 obs. of  38 variables:
- $ X                               : int  1 2 3 4 5 6 7 8 9 10 ...
- $ scientific_name                 : chr  "Chiroptera" "Tadarida brasiliensis" "Tadarida brasiliensis" "Tadarida brasiliensis" ...
- $ datetime                        : chr  "2026-04-27 20:59:52 -0500" "2025-09-15 19:41:08 -0500" "2026-04-16 20:29:16 -0500" "2026-04-13 20:01:05 -0500" ...
- $ description                     : chr  "" "" "" "" ...
- $ place_guess                     : chr  "Whispering Creek Ct, Austin, TX, US" "S Congress Ave, Austin, TX, US" "S Congress Ave, Austin, TX, US" "Cesar Chavez/Brazos, Austin, TX 78701, USA" ...
- $ latitude                        : num  30.2 30.3 30.3 30.3 30.3 ...
- $ longitude                       : num  -97.9 -97.7 -97.7 -97.7 -97.8 ...
- $ tag_list                        : chr  "" "" "" "" ...
- $ common_name                     : chr  "Bats" "Mexican Free-tailed Bat" "Mexican Free-tailed Bat" "Mexican Free-tailed Bat" ...
- $ url                             : chr  "https://www.inaturalist.org/observations/355857909" "https://www.inaturalist.org/observations/352075754" "https://www.inaturalist.org/observations/350414757" "https://www.inaturalist.org/observations/349691827" ...
- $ image_url                       : chr  "" "https://inaturalist-open-data.s3.amazonaws.com/photos/642572715/medium.jpg" "https://inaturalist-open-data.s3.amazonaws.com/photos/639356534/medium.jpg" "https://inaturalist-open-data.s3.amazonaws.com/photos/637944479/medium.jpg" ...
- $ user_login                      : chr  "thomas_higginbotham" "graemegilad" "mich90" "twsummer" ...
- $ id                              : int  355857909 352075754 350414757 349691827 349413896 348044235 347713490 347597531 347404726 347154691 ...
- $ species_guess                   : chr  "Bats" "Mexican Free-tailed Bat" "Mexican Free-tailed Bat" "Mexican Free-tailed Bat" ...
- $ iconic_taxon_name               : chr  "Mammalia" "Mammalia" "Mammalia" "Mammalia" ...
- $ taxon_id                        : int  40268 41301 41301 41301 41301 41301 41301 41301 41301 41301 ...
- $ num_identification_agreements   : int  0 3 1 3 0 2 2 2 0 1 ...
- $ num_identification_disagreements: int  0 0 0 0 0 0 0 0 0 0 ...
- $ observed_on_string              : chr  "2026-04-27 20:59:52" "2025-09-15 19:41:08" "2026-04-16 20:29:16" "2026-04-13 20:01:05" ...
- $ observed_on                     : chr  "2026-04-27" "2025-09-15" "2026-04-16" "2026-04-13" ...
- $ time_observed_at                : chr  "2026-04-28 01:59:52 UTC" "2025-09-16 00:41:08 UTC" "2026-04-17 01:29:16 UTC" "2026-04-14 01:01:05 UTC" ...
- $ time_zone                       : chr  "Central Time (US &amp; Canada)" "Central Time (US &amp; Canada)" "Central Time (US &amp; Canada)" "Central Time (US &amp; Canada)" ...
- $ positional_accuracy             : int  7 296 181 NA 77 7 8 228 NA 123 ...
- $ public_positional_accuracy      : int  7 296 181 NA 77 7 8 228 NA 123 ...
- $ geoprivacy                      : chr  "" "" "" "" ...
- $ taxon_geoprivacy                : chr  "" "open" "open" "open" ...
- $ coordinates_obscured            : chr  "false" "false" "false" "false" ...
- $ positioning_method              : chr  "" "" "" "gps" ...
- $ positioning_device              : chr  "" "" "" "gps" ...
- $ user_id                         : int  8661390 10267651 7396190 39066 9969662 4534734 4534734 2605873 943813 19971 ...
- $ user_name                       : chr  "Thomas Higginbotham" "" "" "Theo Summer" ...
- $ created_at                      : chr  "2026-04-28 02:00:48 UTC" "2026-04-22 20:12:20 UTC" "2026-04-17 01:30:46 UTC" "2026-04-14 03:34:56 UTC" ...
- $ updated_at                      : chr  "2026-04-28 02:01:14 UTC" "2026-04-23 16:13:03 UTC" "2026-04-18 02:38:18 UTC" "2026-04-17 04:57:18 UTC" ...
- $ quality_grade                   : chr  "needs_id" "research" "research" "research" ...
- $ license                         : chr  "" "CC-BY-NC" "CC-BY-NC" "CC0" ...
- $ sound_url                       : chr  "https://static.inaturalist.org/sounds/1907570.m4a?1777341647" "" "" "https://static.inaturalist.org/sounds/1858215.m4a?1776140771" ...
- $ oauth_application_id            : int  843 843 843 2 2 843 NA NA NA 3 ...
- $ captive_cultivated              : chr  "false" "false" "false" "false" ...</code></pre>
 </div>
-</div>
-<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
 </section>
 
 </main>
